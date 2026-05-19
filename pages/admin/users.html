@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventur - Users</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="stylesheet" href="../../assets/css/tailwind.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+    <link rel="stylesheet" href="../../assets/css/users.css" />
+  </head>
+  <body class="min-w-80 bg-inventur-bg font-sans text-inventur-text antialiased">
+    <div class="app-shell grid min-h-screen grid-cols-[250px_minmax(0,1fr)] max-[980px]:grid-cols-1">
+      <aside class="app-sidebar sticky top-0 z-20 flex h-screen flex-col border-r border-inventur-border bg-white max-[980px]:static max-[980px]:h-auto">
+        <a class="app-logo flex h-[82px] items-center border-b border-inventur-border px-6 py-5 max-[980px]:h-auto" href="../owner/dashboard.html"><img src="../../assets/img/Logo.svg" alt="Inventur" /></a>
+        <nav class="app-nav flex flex-1 flex-col gap-[22px] p-[26px_22px] max-[980px]:grid max-[980px]:grid-cols-2">
+          <section class="nav-group grid gap-2.5 border-b border-inventur-border pb-5 last:border-b-0"><p class="nav-label m-0 text-xs font-bold leading-[18px] text-inventur-heading">Main</p><a class="nav-link flex min-h-[50px] items-center gap-3 rounded-lg px-3.5 text-sm font-semibold" href="../owner/dashboard.html"><img src="../../assets/img/icons/layout-grid-neutral.svg" alt="" />Dashboard</a></section>
+          <section class="nav-group grid gap-2.5 border-b border-inventur-border pb-5 last:border-b-0"><p class="nav-label m-0 text-xs font-bold leading-[18px] text-inventur-heading">Inventory</p><a class="nav-link flex min-h-[50px] items-center gap-3 rounded-lg px-3.5 text-sm font-semibold" href="../owner/products.html"><img src="../../assets/img/icons/box.svg" alt="" />Products</a></section>
+          <section class="nav-group grid gap-2.5 border-b border-inventur-border pb-5 last:border-b-0"><p class="nav-label m-0 text-xs font-bold leading-[18px] text-inventur-heading">Reports</p><a class="nav-link flex min-h-[50px] items-center gap-3 rounded-lg px-3.5 text-sm font-semibold" href="../owner/invoice-reports.html"><img src="../../assets/img/icons/invoice-report.svg" alt="" />Invoice Report</a></section>
+          <section class="nav-group grid gap-2.5 border-b border-inventur-border pb-5 last:border-b-0"><p class="nav-label m-0 text-xs font-bold leading-[18px] text-inventur-heading">Settings</p><a class="nav-link flex min-h-[50px] items-center gap-3 rounded-lg px-3.5 text-sm font-semibold" href="../owner/sign-in.html"><img src="../../assets/img/icons/logout.svg" alt="" />Logout</a></section>
+        </nav>
+      </aside>
+      <main class="app-main flex min-w-0 flex-col">
+        <header class="app-topbar flex min-h-[82px] items-center justify-end gap-3.5 border-b border-inventur-border bg-white px-8 py-4 max-[980px]:flex-wrap max-[980px]:justify-start"><a class="btn btn-navy inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-[18px] text-sm font-semibold" href="../owner/pos.html"><img src="../../assets/img/icons/device-laptop.svg" alt="" />POS</a></header>
+        <section class="app-content users-page min-w-0 px-8 py-7 max-[980px]:p-5">
+          <div class="page-title-row">
+            <div class="page-title"><h1>Users</h1><div class="breadcrumb"><span>Dashboard</span><span>&rsaquo;</span><span>Admin Only</span><span>&rsaquo;</span><span>Users</span></div></div>
+            <div class="page-actions"><button class="icon-btn" type="button"><img src="../../assets/img/icons/Refresh Icon.svg" alt="" /></button><button class="btn btn-primary js-open-user-modal" type="button"><img src="../../assets/img/icons/user-plus.svg" alt="" />Add User</button></div>
+          </div>
+
+          <section class="card data-card">
+            <div class="table-toolbar">
+              <label class="table-search"><img src="../../assets/img/icons/search.svg" alt="" /><input type="search" placeholder="Search" /></label>
+              <div class="table-filters">
+                <button class="btn" type="button">Role: All <img src="../../assets/img/icons/Dropdown Icon.svg" alt="" /></button>
+                <button class="btn" type="button">Status: All <img src="../../assets/img/icons/Dropdown Icon.svg" alt="" /></button>
+              </div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table users-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created At</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td colspan="6" style="text-align:center;padding:24px">Loading users from Supabase...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <footer class="table-footer">
+              <div class="row-size">Row Per Page <button class="btn">10 <img src="../../assets/img/icons/Dropdown Icon.svg" alt="" /></button> Entries</div>
+              <div class="pagination"><button class="page-arrow" type="button"><img src="../../assets/img/icons/Previous Page.svg" alt="" /></button><span class="page-dot active">1</span><button class="page-arrow" type="button"><img src="../../assets/img/icons/Next Page.svg" alt="" /></button></div>
+            </footer>
+          </section>
+
+          <div class="users-modal" hidden>
+            <div class="modal-backdrop js-close-user-modal"></div>
+            <form class="card user-form" autocomplete="off">
+              <header>
+                <div><h2>Add User</h2><p>Auth account creation will be wired through a server-side API in the backend step.</p></div>
+                <button class="action-btn js-close-user-modal" type="button"><img src="../../assets/img/icons/x.svg" alt="" /></button>
+              </header>
+              <div class="form-grid">
+                <label><span>Name</span><input class="field" name="name" required /></label>
+                <label><span>Email</span><input class="field" type="email" name="email" required /></label>
+                <label><span>Role</span><select class="select-field" name="role" required><option value="admin">Admin</option><option value="cashier">Cashier</option></select></label>
+              </div>
+              <p class="backend-note">Do not put the Supabase service_role key in frontend code. Use an Edge Function/API, or create the Auth user manually in Supabase Dashboard first.</p>
+              <div class="form-actions"><button class="btn js-close-user-modal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Create User</button></div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../../assets/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabase-config.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/db.js"></script>
+    <script src="../../assets/js/auth-guard.js"></script>
+    <script src="../../assets/js/users.js"></script>
+  </body>
+</html>
+
+
